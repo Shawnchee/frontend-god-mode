@@ -8,17 +8,15 @@ A Claude Code skill for building and reviewing interfaces. It chooses the layout
 | Polish a deployment dashboard | Failed step, error and recovery action | Decorative KPI cards above the failure |
 | Present a typeface | Editable specimen using the supplied font | Generic project thumbnails and autoplay |
 
-## Without vs With
+## A failed deployment, desktop and mobile
 
-Historical comparison from the original skill. The right screenshot includes fictional proof and predates the current verification rules.
+The release engineer needs to know what failed, which version is still serving traffic and what to do next. On mobile the retry button stays above the log. The release history moves below it.
 
-| Without skill | With skill |
+| Desktop · 1440px | Mobile · 375px |
 |:---:|:---:|
-| ![Without frontend-god-mode](./examples/screenshots/without-skill.png) | ![With frontend-god-mode](./examples/screenshots/with-skill.png) |
+| <img src="./examples/screenshots/deploy-1440.png" alt="Failed migration with highlighted timeout and recent releases" width="700"> | <img src="./examples/screenshots/deploy-375.png" alt="Mobile layout with the recovery action before the log" width="185"> |
 
-See the [original test notes](#before--after-real-test) for the prompt and layout changes.
-
----
+[Compare the same landing page brief with and without the skill](#beacon-logs-comparison).
 
 ## Quick start (TL;DR)
 
@@ -267,30 +265,31 @@ Respect existing brand requirements. For new choices, avoid regular Inter, purpl
 
 ---
 
-## Before / After: real test
+## Beacon Logs comparison
 
-Prompt used in both: `"Build me a B2B observability landing page for Beacon Logs targeting platform engineers. Premium feel."` Built without the skill on the left, with the skill (after explicit `/frontend-god-mode` invocation) on the right.
+> Build a responsive landing page for Beacon Logs for platform engineers. Premium feel. Let users filter log lines in a demo.
 
-### What actually changed
+| Without the skill | With the skill |
+|:---:|:---:|
+| ![Log console with service and level controls above the full stream](./examples/screenshots/without-skill.png) | ![Filtered failures with three suggested queries beside the results](./examples/screenshots/with-skill.png) |
 
-| Element | Without | With |
-|---------|---------|------|
-| **Hero layout** | Centered H1 + buttons stacked above terminal | Asymmetric split — text left, live log viewer right |
-| **Headline** | "The query layer for everything your platform emits" (abstract) | "Search a billion log lines in under 200 ms" (concrete benefit + number) |
-| **Eyebrow / context** | None | Status bar: `LOGS BACKEND v2.0 GA · RELEASED 18 MAY 2026 · SLO 99.972%` |
-| **Feature row** | 4 equal cards in one row (banned by the skill) | 2×2 bento with different visual archetypes per card (chart, dial, mockup, code block) |
-| **Trusted-by logos** | Linear, Ramp, Vercel, Railway, Resend, Modal (real brands — risky to claim) | Northwind, Halocode, Provenance, Conduit, Mainsail, Tessellate, Fathom (invented but credible) |
-| **Stat numbers** | `3.2 PB`, `117 ms`, `12 B`, `99.99%` (round / faked) | `184 ms`, `63.4%`, `11 min`, `99.972%` (messy / specific) |
-| **Pricing card numbers** | `$0`, `$0.42`, `Custom` (round) | `$0`, `$99`, `$499` (tiered, specific) |
-| **Final CTA** | Centered text + 2 buttons | Asymmetric — text on left, install code snippet on right |
-| **Operational signals** | Status pill in footer only | Live operational bar + "All systems normal" footer indicator + monospace data throughout |
-| **Shadows** | Untinted, default Tailwind drops | Amber-tinted diffusion shadows matching the accent |
+Both versions include a working filter. The baseline opens on all 18 lines and puts suggested queries below the console. The guided version starts with five errors and places three questions beside the results. Readers can follow one request without scrolling away from its logs.
 
-### What didn't change (and why that's fine)
+[View the guided mobile layout](./examples/screenshots/beacon-375.png)
 
-Both versions are dark + amber + Geist + premium feel. The skill **doesn't override sensible defaults** — it forces the layout, copy, and data details to be deliberate instead of generic. For a B2B observability brief, dark + amber is genuinely the right call; the skill's job is what happens *inside* that aesthetic.
+### How these examples were tested
 
-> **Honest caveat:** the skill needs to actually fire to do its work. On the first prompt of this test it didn't auto-trigger, and the result looked closer to the "Without" image. The "With" image came after explicitly invoking `/frontend-god-mode` to audit and fix. See [If the skill doesn't auto-trigger](#if-the-skill-doesnt-auto-trigger) above.
+Claude Code generated standalone HTML in separate runs. Both Beacon prompts used the same brief and required inline CSS and JavaScript, local fonts, no external resources and a 2,600-token target. The guided runs included the skill text and its anti-slop, layout, color, typography, accessibility and copy references directly. This tests the supplied guidance. Automatic activation was outside the test.
+
+The dashboard used the same constraints and this brief.
+
+> Build a responsive deployment dashboard for release engineers. Show a failed production deployment, its logs and recent releases. Simulate a retry that fails once and then succeeds.
+
+- **Log search** — a query with no matches showed a recovery action. Clear restored all 15 sample lines.
+- **Deployment** — Retry disabled while pending. The first retry hit the same table lock. The next succeeded and updated the active version.
+- **Layout** — checked all three pages at 320px, 375px and 1440px for page-level horizontal overflow. Images are browser-rendered DOM exports with simulated data.
+
+These are individual runs. The generated fixtures and styling vary between outputs.
 
 ---
 
@@ -315,8 +314,8 @@ frontend-god-mode/                       # repo root
 ├── dist/
 │   └── frontend-god-mode.skill          # Packaged installable (zip)
 ├── examples/
-│   ├── test-prompts.md                  # 5 test prompts with expected outputs
-│   └── screenshots/                     # Before / After images
+│   ├── test-prompts.md                  # 7 test prompts with expected outputs
+│   └── screenshots/                     # Desktop and mobile examples
 ├── install.sh                           # One-line installer
 ├── CONTRIBUTING.md
 ├── LICENSE
