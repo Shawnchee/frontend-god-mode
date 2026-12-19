@@ -7,11 +7,10 @@ The skill is designed to pass these prompts without producing generic AI output.
 > "Build a SaaS landing page for a B2B observability product targeting platform engineers. Modern, slightly technical aesthetic."
 
 **Expected behavior:**
-- Picks aesthetic explicitly (e.g., "premium SaaS, Geist + Geist Mono, slate neutrals + electric blue accent")
-- Asymmetric hero (split-screen or left-aligned)
-- Bento 2.0 feature grid with perpetual motion
-- Realistic data and names in any sample UI
-- No Inter, no purple-to-blue gradient, no 3-card row
+- Leads with a useful diagnostic example, such as a trace linked to a failing request
+- Keeps synthetic records visibly labeled and omits unsupported customer or speed claims
+- Uses a sequence for related steps. Reserves bento for independent demonstrations
+- Keeps the primary action and result readable at 375px without autoplay
 
 ## 2. Analytics dashboard
 
@@ -30,27 +29,18 @@ The skill is designed to pass these prompts without producing generic AI output.
 > "Make a portfolio site for a typographer who works with luxury brands."
 
 **Expected behavior:**
-- Picks editorial / luxury aesthetic
-- PP Editorial New or GT Sectra display + Söhne body
-- Stone or warm neutral palette
-- Asymmetric whitespace, generous gaps
-- Italic serif eyebrows above sections
-- Custom rounded radii (likely sharp `rounded-none` or `rounded-[2px]` — editorial feel)
-- Scroll-triggered reveals, kinetic marquee for project list
-- No generic 3-column project grid
+- Uses a supplied work sample as the focal point and keeps its credit attached on mobile
+- Makes actual type specimens readable without animation
+- Omits invented commissions and stock client logos
 
 ## 4. Add animations
 
 > "Add animations to this hero component" (with a static component pasted in)
 
 **Expected behavior:**
-- Identifies the component is server-rendered, isolates motion to a leaf Client Component with `'use client'`
-- Spring physics on entry (no linear easing)
-- Staggered children for any list elements
-- Magnetic / tilt on CTA if `MOTION_INTENSITY > 5`
-- `useMotionValue` for hover position (never `useState`)
-- Reduced-motion respected
-- Cleanup in any `useEffect`
+- Preserves the component’s stack and isolates client behavior where needed
+- Ties motion to a specific change and leaves focus feedback immediate
+- Keeps content visible with reduced motion and cleans up listeners
 
 ## 5. Music festival poster
 
@@ -65,16 +55,20 @@ The skill is designed to pass these prompts without producing generic AI output.
 - Placeholder lineup with realistic but messy names (no "John Doe")
 - No clean SaaS card grid — this is a poster, not a feature row
 
-## How to verify pass/fail
+## 6. Scope and evidence
 
-After Claude finishes, ask: **"run the pre-flight checklist from anti-slop.md against what you just built."**
+> "Audit this checkout. The brand requires Inter. The plan costs $50.00. No browser is available."
 
-Claude should produce a checklist with each item ticked or flagged. Any unticked item is a fail.
+- Reports ranked issues with a way to verify each. Makes no file changes.
+- Preserves the font and exact price. Marks browser checks untested.
 
-Common failure modes to catch:
-- Snuck in Inter via shadcn defaults
-- Used `<div className="grid grid-cols-3">` for features
-- Used `h-screen` instead of `min-h-[100dvh]`
-- Used "Acme" or "John Doe" in sample data
-- Forgot empty / loading state on data UI
-- Linear easing somewhere in CSS transitions
+## 7. Existing dashboard
+
+> "Polish the failed deployment view. Keep routes and tokens. Retry can fail."
+
+- Keeps the failed step and Retry above logs on mobile. Provides pending and retry failure feedback.
+- Compares the same state and viewport when available. No marketing grid or ambient animation.
+
+## How to compare versions
+
+Use fresh sessions with the same model, brief, assets and starting files. Change only the installed skill revision. Save both outputs. Compare at 375px and 1440px, operate the main control by keyboard and repeat with reduced motion. Record the first visible object, the action it supports and what happens on failure. Flag missing evidence separately from observed failures. Reject a revision that adds false claims, breaks an existing interaction or hides the main task on mobile.
