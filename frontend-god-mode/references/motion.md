@@ -143,7 +143,7 @@ This handles list reordering, expand-to-modal morphs, and shared element transit
 
 ## Perpetual Micro-Interactions
 
-When `MOTION_INTENSITY > 5`, embed continuous loops in standard components. Examples:
+Reserve loops for explicitly requested continuous motion. Provide pause and a static reduced-motion alternative. Examples:
 
 ### Pulse status dot
 

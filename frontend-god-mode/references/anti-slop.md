@@ -1,6 +1,21 @@
 # Anti-Slop Reference (Pre-Flight Mandatory)
 
-This is the final filter. Run the project through every item before reporting "done." If any check fails, fix it. No exceptions.
+Apply style checks to new choices. Preserve required brand tokens. In an audit, report failures without editing.
+
+## Review the actual screen first
+
+1. **Hide the logo.** Could a competitor use this screen unchanged? Replace a generic promise with the actual object of work. For a log search tool, show a query and matching lines. Remove the unrelated floating chart.
+2. **Squint.** Name the first thing you see and the action it supports. If a badge, headline and three buttons all compete, remove the badge and demote secondary actions to links.
+3. **Remove the containers.** Strip borders, shadows and tinted panels mentally. Regroup related content with proximity and alignment. Restore a boundary only for an independent control, distinct surface or selection. If the working demo disappears into the page, give it a contrasting surface. Keep the sample label beside the controls, above the first result.
+4. **Read the section headings in sequence.** Cut sections that repeat a claim. Replace a wall of identical icon tiles with a worked example, comparison or ordered steps. Delete labels like “Our features” above a self-explanatory heading.
+5. **Stop all motion.** The result, current state and next action must still be apparent. Remove ambient movement that competes with reading.
+
+## Verify in a browser when available
+
+- Compare desktop (1440px) and narrow (375px) screenshots. Check sparse and full results for large dead spaces between controls and captions. Check 320px and 200% zoom for clipped controls, horizontal page scroll and awkward heading wraps. Stress a long name and an empty result. Fix the overflowing child with wrapping, `min-width: 0` or `minmax(0, 1fr)` before considering clipping.
+- Complete the primary flow by keyboard. Check immediate visible focus, logical order, real links and buttons, Escape and focus return for dialogs. Verify labels, sequential headings, 44px mobile targets and body contrast of at least 4.5:1.
+- Exercise success and failure, then retry. Keep entered values. Check reduced motion, missing media and console errors. Confirm controls produce the promised result.
+- Record observed results separately from code review. Mark unavailable checks as untested. Never infer a browser pass from source.
 
 ## The 24 AI Tells
 
@@ -30,13 +45,13 @@ If your output has any of these, it screams "AI generated."
 17. **Centered hero** with H1 + subtitle + 2 CTAs (banned when DESIGN_VARIANCE > 4)
 18. **3 equal cards in a row** as the features pattern (banned)
 19. **Cards inside cards** — flatten the depth
-20. **`h-screen` on heroes** — `min-h-[100dvh]` always
+20. **`h-screen` on heroes** — `min-h-[100dvh]` for full-height sections
 21. **Flex percentage math** (`w-[calc(33%-1rem)]`) — use Grid
 
 ### Content / Data
 22. **Generic names** — "John Doe", "Jane Smith", "Sarah Chen", "Jack Su" (banned). Use specific, realistic names: `Mira Okonkwo`, `Theo Vasquez`, `Lin Park-Aboagye`
-23. **Round-number fake data** — `99.99%`, `$50.00`, `1,000 users`, `+1 (555) 123-4567` (banned). Use messy: `47.2%`, `$47.20`, `1,128 users`, `+1 (312) 847-1928`
-24. **Startup slop names** — "Acme", "Nexus", "SmartFlow", "Apex" (banned). Invent contextual: `Lattice & Co.`, `Provenance Studio`, `Tessellate Labs`
+23. **Fabricated proof** — never invent numbers, quotes, logos or live activity. Preserve real values, including round ones. Label fixtures “Sample data” in the UI.
+24. **Startup slop names** — "Acme", "Nexus", "SmartFlow", "Apex" (banned). For labeled mockups only: `Lattice & Co.`, `Provenance Studio`, `Tessellate Labs`
 
 ### Copy
 - **Filler words:** "Elevate", "Seamless", "Unleash", "Next-Gen", "Revolutionary", "Game-Changing" — all banned. Use concrete verbs.
@@ -111,34 +126,34 @@ TYPOGRAPHY
 [ ] Two type families maximum (display + body, optional mono)
 [ ] Body line-height ≥ 1.5
 [ ] Body width capped at 65ch
-[ ] Display tracking tightened
+[ ] Display tracking checked at actual size
 
 COLOR
 [ ] No purple-blue gradient on white
 [ ] No #000 / #FFF directly (tinted only)
-[ ] One accent color, saturation ≤ 80%
+[ ] One accent or a deliberate maximalist palette
 [ ] Tinted shadows (no pure black)
 [ ] Status colors from approved palette
 
 LAYOUT
 [ ] No centered hero (variance > 4)
-[ ] No 3 equal cards row
+[ ] No equal three-card feature row
 [ ] No nested cards beyond depth 1
 [ ] No h-screen
 [ ] CSS Grid (not flex math)
-[ ] Mobile collapses to single column
+[ ] Mobile reading order preserves the task and its controls
 
 MOTION
 [ ] Spring physics (no linear easing)
 [ ] No bounce / elastic
 [ ] Only transform/opacity animated
-[ ] List reveals staggered
+[ ] No gratuitous list reveals or transition: all
 [ ] Reduced-motion respected
 [ ] useEffect cleanup present
 
 CONTENT
 [ ] Realistic names (no John Doe)
-[ ] Messy data (no 99.99%)
+[ ] Verified claims and clearly labeled fixtures
 [ ] No "Acme" / "Nexus" / "SmartFlow"
 [ ] No "Elevate / Seamless / Unleash" copy
 [ ] No emojis (Phosphor / Radix only)
@@ -158,4 +173,4 @@ ARCHITECTURE
 [ ] Dependencies verified in package.json
 ```
 
-If you can't tick every box, **don't say done.** Fix and re-check.
+Fix applicable failures and re-check. State any remaining gaps.

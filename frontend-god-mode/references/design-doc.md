@@ -16,7 +16,7 @@ Project root: `./DESIGN.md`. Same level as `package.json`. Always there. Don't b
 
 ## The template
 
-Copy this verbatim, fill in the project's actual choices:
+Keep the structure. Replace examples with actual decisions and remove unused sections.
 
 ```markdown
 # Design
@@ -27,7 +27,7 @@ Copy this verbatim, fill in the project's actual choices:
 
 ## Aesthetic direction
 
-One sentence describing the vibe.
+Name the audience, primary task, defining visual detail and why it helps. Record what stays visible on mobile.
 e.g. "Premium SaaS — operational, engineer-trusted, Vercel-core meets terminal."
 e.g. "Editorial luxury — typographer's portfolio, italic serif eyebrows, generous whitespace."
 e.g. "70s retro maximalist — warm palette, broken grid, tactile texture overlay."
@@ -94,8 +94,8 @@ Library: framer-motion@12.x (or motion/react if migrated)
 - Reading width: `max-w-[65ch]`
 - Section padding: `py-16 md:py-24` (daily density) / `py-24 md:py-32` (airy)
 - Hero pattern: split-screen 60/40 (left text, right asset) — NOT centered
-- Feature row: bento, asymmetric col/row spans — NEVER 3 equal cards
-- Mobile: collapse all `grid-cols-N` to `grid-cols-1` below `md:`
+- Workflow: query above matching lines, followed by setup
+- Mobile: keep query and results together, wrap long lines
 
 ## Component inventory
 
@@ -106,7 +106,7 @@ Custom: LogViewer mockup, BentoCard, MetricRow
 
 ## Project-specific bans
 
-- No 99.99% / round-number stats (use messy: 99.987%)
+- Preserve verified figures exactly. Label sample data.
 - No "Acme" / "Nexus" / "John Doe" placeholder data
 - No emojis (Phosphor icons only, stroke 1.5)
 - No `h-screen` (always `min-h-[100dvh]`)

@@ -1,18 +1,22 @@
 # Frontend God Mode
 
-A Claude Code skill that consolidates all the famous frontend design skills — UI/UX Pro Max, Framer Motion, 21st.dev Magic, React Bits, Impeccable, Anthropic's frontend-design, design-taste-frontend — into one master skill that forces production-grade taste and bans the 24 AI tells that make generated UIs look generated.
+A Claude Code skill for building and reviewing interfaces. It chooses the layout around the task, preserves existing brand decisions and checks the result on desktop and mobile when browser access is available.
 
-**No more generic AI output.** No more Inter + purple gradients + 3-card feature rows.
+| Brief | What should lead | What to cut |
+|---|---|---|
+| Sell a log search tool | A query that filters visible sample logs | Unverified speed claims and customer logos |
+| Polish a deployment dashboard | Failed step, error and recovery action | Decorative KPI cards above the failure |
+| Present a typeface | Editable specimen using the supplied font | Generic project thumbnails and autoplay |
 
 ## Without vs With
 
-Same prompt. Same Next.js project. Same model. One shot each — no iterative refinement.
+Historical comparison from the original skill. The right screenshot includes fictional proof and predates the current verification rules.
 
 | Without skill | With skill |
 |:---:|:---:|
 | ![Without frontend-god-mode](./examples/screenshots/without-skill.png) | ![With frontend-god-mode](./examples/screenshots/with-skill.png) |
 
-Centered hero + 4 equal cards + round numbers + real-brand logos vs asymmetric hero + bento grid + messy stats + invented credible brands. Full diff in [Before / After: real test](#before--after-real-test) below.
+See the [original test notes](#before--after-real-test) for the prompt and layout changes.
 
 ---
 
@@ -43,7 +47,7 @@ Skills auto-fire when Claude judges your prompt matches the skill description. S
 
 Or in chat: "use the frontend-god-mode skill to build me a landing page..."
 
-You'll know it fired when Claude opens with a one-line aesthetic statement (e.g., "Picking premium SaaS — Geist + Geist Mono, Slate neutrals, electric blue accent") before writing code, and when it audits the result against the pre-flight checklist.
+Look for a task-specific design choice and a summary of what was actually checked.
 
 ---
 
@@ -160,7 +164,7 @@ After restarting your editor, prompt:
 
 > "Build me a hero section for a B2B observability product"
 
-The skill is firing if Claude opens with a one-line aesthetic statement (e.g., "Picking premium SaaS — Geist + Geist Mono, Slate neutrals, electric blue accent") before writing any code, AND audits the result against the pre-flight checklist at the end.
+Check that the result explains the hierarchy and reports verification gaps. A working query with labeled sample data is stronger evidence than an invented latency number.
 
 If it didn't fire automatically, prompt: `/frontend-god-mode build me a hero section…`
 
@@ -235,7 +239,7 @@ Verify with `/mcp` — you should see `21st-dev-magic` listed as connected.
 
 ## Usage
 
-The skill auto-triggers on any frontend / UI / design request. Just describe what you want:
+Try these requests:
 
 - "Build me a SaaS landing page for a B2B observability tool"
 - "Create a dashboard for analytics with a feature row"
@@ -249,25 +253,17 @@ To run the install wizard for the underlying tools:
 
 ---
 
-## What the skill enforces
+## How it works
 
-Every time you build, the skill:
+- **Audit** gives ranked findings, fixes and verification steps without editing files.
+- **Polish** preserves the current identity and behavior. Compare the same screen before and after with the same data.
+- **Build or redesign** considers two reading orders, picks one and records the design decisions in `DESIGN.md`. Tiny tweaks skip this file.
 
-1. **Picks an aesthetic direction** before coding (brutalist / editorial / luxury / playful / etc.)
-2. **Loads only relevant references** for the task at hand
-3. **Routes you to component libraries** when appropriate (21st.dev, React Bits, shadcn)
-4. **Bans 24 AI tells** — Inter, purple gradients, John Doe, 3-card rows, h-screen, etc.
-5. **Runs a pre-flight checklist** before reporting "done"
+The [review checklist](frontend-god-mode/references/anti-slop.md) covers composition, 24 common design pitfalls, keyboard flow, narrow screens, reduced motion and error recovery. Unavailable checks should be reported as untested.
 
-## The 5 hard rules
+## Six rules for new work
 
-These override everything:
-
-1. No Inter font.
-2. No purple-to-blue gradient on white.
-3. No `h-screen` on heroes (use `min-h-[100dvh]`).
-4. No three equal cards in a row as features.
-5. No generic data ("John Doe", "Acme", "$99.99").
+Respect existing brand requirements. For new choices, avoid regular Inter, purple-to-blue gradients on white, fixed viewport heroes and three equal feature cards. Preserve verified claims and visibly label demo data. Maintain `DESIGN.md` for meaningful builds.
 
 ---
 
@@ -339,7 +335,7 @@ The skill is designed to pass these without generic output:
 4. "Add animations to this component"
 5. "Design a poster for a music festival"
 
-See `examples/test-prompts.md` for a full A/B test plan (with vs without the skill).
+See [test prompts](examples/test-prompts.md) for expected outcomes and a repeatable comparison.
 
 ---
 
@@ -395,6 +391,8 @@ npx skills list
 ---
 
 ## Stack credits
+
+The composition and review workflow draws on Hallmark’s focus on a single visual idea and verifiable claims, plus frontend-design-guidelines and design-taste for interaction checks and task-specific density.
 
 This skill consolidates and builds on:
 

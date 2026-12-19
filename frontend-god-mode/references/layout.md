@@ -14,7 +14,7 @@ Generic AI sites get caught here: centered hero + 3 equal feature cards + footer
 
 ## Hero Patterns That Don't Suck
 
-### Split screen (default for SaaS)
+### Split screen (when text and media explain each other)
 - 50/50 or 60/40
 - Text on left (left-aligned, NOT center), large image/video/visual on right
 - Image bleeds to edge of viewport
@@ -66,7 +66,7 @@ The modern way to show "3-5 things" without 3 equal cards.
 - **Generous internal padding** — `p-8` minimum, `p-10` for hero cards
 - **Subtle 1px border** in `border-zinc-200/50` (or matched dark equivalent)
 - **Diffusion shadow** — wide, low-opacity, tinted
-- **Rounded `[2.5rem]`** — distinctive, not the default `rounded-2xl`
+- **Radius** — reuse the surface token
 - **Labels OUTSIDE cards** — title + description below the card, gallery-style
 
 See `references/bento-engine.md` for the full Motion-Engine Bento spec.

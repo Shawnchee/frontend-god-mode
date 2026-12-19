@@ -47,7 +47,7 @@ These words signal AI output. Replace every instance:
 
 ## Subhead Patterns
 
-Always concrete. Often specific numbers or named technologies.
+Use verified facts only. Treat the numbers, comparisons and names below as illustrative. Without evidence, describe a capability the visitor can try.
 
 ✅ "Drop-in replacement for Datadog logs. 1/4 the price."
 ✅ "TypeScript SDK, REST API, and a CLI. No SDK lock-in."
